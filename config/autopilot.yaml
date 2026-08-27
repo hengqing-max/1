@@ -1,0 +1,33 @@
+# AI + 自动化投放：决策与回写闸门
+# shadow = 只出建议不写回
+# copilot = 写入须人工确认
+# autonomous = 限额内自动写回广告平台
+
+mode: shadow
+
+targets:
+  cpa_usd: 20
+  roas: 1.5
+  min_conversions_for_scale: 5
+  min_spend_for_decision_usd: 30
+  learning_spend_usd: 40
+
+fatigue:
+  frequency: 4.0
+  ctr_drop_ratio: 0.35
+
+guardrails:
+  max_scale_budget_pct: 0.20
+  max_reduce_budget_pct: 0.30
+  daily_account_spend_cap_usd: 500
+  max_actions_per_run: 20
+  create_campaigns_paused: true
+
+schedule:
+  interval_minutes: 60
+
+novelmuster:
+  admin_base: https://ddadmin.novelmuster.com
+  # 转化真相：订单/归因接口，token 用环境变量 NOVEL_ADMIN_TOKEN
+  attribution_path: /api/attribution
+  order_path: /api/order
